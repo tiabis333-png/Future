@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savings Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input { margin: 5px 0; padding: 10px; width: 200px; }
+        button { padding: 10px 15px; }
+        #result { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Savings Calculator</h1>
+    <label for="salary">Enter your annual salary:</label><br>
+    <input id="salary" type="number" placeholder="Salary"><br>
+
+    <label for="country">Select your country:</label><br>
+    <select id="country">
+        <option value="us">United States</option>
+        <option value="ca">Canada</option>
+        <option value="uk">United Kingdom</option>
+    </select><br>
+
+    <label for="profession">Select your profession:</label><br>
+    <select id="profession">
+        <option value="engineer">Engineer</option>
+        <option value="teacher">Teacher</option>
+        <option value="doctor">Doctor</option>
+    </select><br>
+
+    <label for="years">Select duration (years):</label><br>
+    <select id="years">
+        <option value="5">5 years</option>
+        <option value="10">10 years</option>
+    </select><br>
+
+    <button onclick="calculateSavings()">Calculate Savings</button>
+
+    <div id="result"></div>
+
+    <script>
+        function calculateSavings() {
+            const salary = parseFloat(document.getElementById('salary').value);
+            const years = parseInt(document.getElementById('years').value);
+            const interestRate = 0.05; // 5% annual interest
+            let totalSavings = salary * years * (1 + interestRate);
+
+            document.getElementById('result').innerText = `Total savings after ${years} years: $${totalSavings.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
